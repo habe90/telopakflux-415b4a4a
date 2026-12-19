@@ -1,0 +1,13 @@
+import fs from'node:fs';import assert from'node:assert/strict';const ui=fs.readFileSync('src/Modules.jsx','utf8'),server=fs.readFileSync('server/index.js','utf8');
+assert(server.includes("monthFmt=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit'})"));
+assert(server.includes('is_new_this_month:createdMonth===currentMonth'));
+assert(server.includes("has_open_jobs:relatedJobs.some(j=>['Novi','Zakazano','U toku'].includes(j.status))"));
+assert(server.includes('totalPaid=Number(ledger?.paid_total||0)'));
+assert(!server.includes('legacyPaid=relatedInvoices.reduce'),'Tekstualno invoices.paid ne smije glumiti evidentiranu uplatu');
+assert(server.includes("COALESCE(lower(i.status),'') NOT IN ('stornirano','storniran','otkazano')"));
+assert(ui.includes("normalizeClientSearch=v=>String(v||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('bs-BA')"));
+assert(ui.includes("value={summaryLoading?'—':addedThisMonth}"));
+assert(ui.includes('openClientsCount=summaries.filter(x=>x.has_open_jobs).length'));
+assert(ui.includes('onClick={loadSummaries}>Pokušaj ponovo'));
+assert(ui.includes("const exportList=()=>exportToPDF('Klijenti'"));assert(ui.includes('filtered.map(x=>'));
+console.log('Clients accuracy final tests passed');
