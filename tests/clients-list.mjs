@@ -2,7 +2,7 @@ import fs from 'node:fs';import assert from 'node:assert/strict';
 const ui=fs.readFileSync('src/Modules.jsx','utf8'),server=fs.readFileSync('server/index.js','utf8'),migration=fs.readFileSync('scripts/migrate.js','utf8'),css=fs.readFileSync('src/styles.css','utf8');
 assert(ui.includes('<th>Kontakt</th>')&&!ui.includes('<th>Kontakt osoba</th>'),'Kolona mora biti Kontakt');
 assert(ui.includes('clientContactLines')&&ui.includes('isCompanyClient'),'Fizička i pravna lica moraju imati različit kontaktni prikaz');
-assert(ui.includes('label="Novi klijenti ovog mjeseca" value={addedThisMonth}'),'Broj novih klijenata mora biti dinamičan');
+assert(ui.includes('label="Novi klijenti ovog mjeseca" value={summaryLoading?\'—\':addedThisMonth}'),'Broj novih klijenata mora biti dinamičan i ne smije prikazati lažnu nulu tokom učitavanja');
 assert(ui.includes('Ukupno naplaćeno'),'Novčana oznaka kolone mora odgovarati značenju');
 assert(ui.includes('[x.postal_code,x.city]'),'Lokacija mora prikazati poštanski broj i grad');
 assert(ui.includes('Faza saradnje'),'Status klijenta mora biti nazvan fazom saradnje');
