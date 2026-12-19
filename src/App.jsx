@@ -604,7 +604,7 @@ function AppShell(){
   }
   const screens={
    'Klijenti':<ClientsModule role={profile?.role} openJob={data=>{setPage('Poslovi');setRecordIntent({filter:'create-client',data,nonce:Date.now()});navigateApp('Poslovi')}} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
-   'Poslovi':profile?.role==='Radnik na terenu'?<FieldWorkerJobs openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} onActiveCount={setWorkerActiveCount} timezone={companyTimezone} refreshNotifications={()=>loadNotifications(true)}/>:<JobsModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
+   'Poslovi':profile?.role==='Radnik na terenu'?<FieldWorkerJobs openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} onActiveCount={setWorkerActiveCount} timezone={companyTimezone} refreshNotifications={()=>loadNotifications(true)}/>:<JobsModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} timezone={companyTimezone} openClient={id=>{setPage('Klijenti');setRecordIntent({id:String(id),nonce:Date.now()});navigateApp('Klijenti',{id})}}/>,
    'Raspored':profile?.role==='Radnik na terenu'?<FieldWorkerSchedule openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>:<ScheduleModule openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
    'Ponude':<OffersModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
    'Računi':<InvoicesModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
