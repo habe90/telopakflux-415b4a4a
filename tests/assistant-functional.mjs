@@ -10,5 +10,5 @@ assert(modules.includes("setStatus('Zakašnjeli s dugom')")&&modules.includes("s
 assert(modules.includes("setStatus('Otvoreni poslovi')"),'Prikaži sve otvorene poslove mora postaviti pravi filter');
 assert(server.includes('can_send_reminders:canSendReminder(req.user)'),'UI prava podsjetnika moraju dolaziti s backend-a');
 assert(server.includes("status='draft' ORDER BY updated_at DESC"),'Sačuvani nacrt mora se moći ponovo otvoriti');
-assert(server.includes("data.status==='Poslata') data.sent_at=new Date()"),'Slanje ponude mora evidentirati sent_at');
+assert(server.includes("if (isOffer && data.status==='Poslata')")&&server.includes('data.sent_at=new Date();')&&server.includes('async function offerValidExpired('),'Slanje ponude mora evidentirati sent_at i provjeriti da rok nije istekao');
 console.log('Assistant functional tests passed');
