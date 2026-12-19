@@ -1,7 +1,7 @@
 import fs from'node:fs';import assert from'node:assert/strict';
 const ui=fs.readFileSync('src/Modules.jsx','utf8'),server=fs.readFileSync('server/index.js','utf8'),store=fs.readFileSync('src/store.jsx','utf8'),app=fs.readFileSync('src/App.jsx','utf8'),css=fs.readFileSync('src/styles.css','utf8');
 assert(ui.includes('label="Ukupno klijenata"')&&ui.includes('label="Novi klijenti ovog mjeseca"')&&ui.includes('label="Klijenti s otvorenim poslovima"'),'Klijenti moraju imati tri tražene kartice');
-assert(ui.includes('const openClientNames=new Set('),'Klijenta s više otvorenih poslova treba brojiti jednom');
+assert(ui.includes('openClientsCount=summaries.filter(x=>x.has_open_jobs).length'),'Serverski sažetak mora svakog klijenta s otvorenim poslovima brojiti jednom');
 assert(ui.includes('placeholder="Ime, firma, telefon, e-mail ili grad..."'),'Pretraga mora pokrivati tražena polja');
 assert(ui.includes("role==='Administrator'&&(deleteBlocked?"),'Kancelarija ne smije vidjeti akciju trajnog brisanja');
 assert(server.includes("if(req.user.role!=='Administrator')return res.status(403).json({error:'Samo administrator može trajno obrisati klijenta.'})"),'Server mora dozvoliti trajno brisanje klijenta isključivo administratoru');
