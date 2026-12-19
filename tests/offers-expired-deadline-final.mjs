@@ -1,0 +1,13 @@
+import fs from'node:fs';import assert from'node:assert/strict';const ui=fs.readFileSync('src/Modules.jsx','utf8'),server=fs.readFileSync('server/index.js','utf8'),app=fs.readFileSync('src/App.jsx','utf8');
+assert(app.includes("'Ponude':<OffersModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} timezone={companyTimezone}/>"));
+assert(ui.includes("function DocumentModule({kind,role,openIntent,onIntentHandled,timezone='Europe/Paris'}){"));
+assert(ui.includes('const isExpiredOffer=x=>{const k=offerDateKey(x.valid);return k!==null&&k<companyToday};'));
+assert(ui.includes("const isWaitingValid=x=>x.status==='Poslata'&&!isExpiredOffer(x);"));
+assert(ui.includes('Rok istekao'));
+assert(ui.includes('Promijenite rok važenja prije slanja'));
+assert(ui.includes("const draftCount=items.filter(x=>x.status==='Nacrt').length;"),'Nacrti moraju uključivati i istekle nacrte (filter samo po statusu)');
+assert(server.includes('async function offerValidExpired(companyId,validValue){'));
+assert(server.includes("if (isOffer && data.status==='Poslata') { if(await offerValidExpired(req.user.company_id,data.valid))"));
+assert(server.includes("if(isOffer&&data.status==='Poslata'){const current=await pool.query('SELECT sent_at,valid FROM offers"));
+assert(server.includes('if(await offerValidExpired(req.user.company_id,effectiveValid))return res.status(409)'));
+console.log('Offers expired deadline final tests passed');
