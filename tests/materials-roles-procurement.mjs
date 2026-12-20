@@ -7,7 +7,8 @@ assert(ui.includes("isAdmin?<Metric icon={Euro} label=\"Vrijednost zaliha\""),'V
 assert(ui.includes('label="Otvoreni zahtjevi za nabavku"'),'Obje uloge moraju vidjeti otvorene zahtjeve');
 assert(ui.includes('label="Ispod minimuma"')&&ui.includes('onClick={()=>setBelowOnly(x=>!x)}'),'Kartica Ispod minimuma mora biti klikabilna');
 assert(ui.includes('function MaterialRequestForm'),'Mora postojati obrazac zahtjeva');
-assert(ui.includes('Zahtjev ne mijenja stanje zalihe'),'Zahtjev mora jasno biti odvojen od prijema');
+assert(ui.includes('Stanje zaliha mijenja se tek nakon evidentiranog prijema robe'),'Zahtjev mora jasno biti odvojen od prijema');
+assert(ui.includes('material-request-mode')&&ui.includes('Postojeći artikal')&&ui.includes('Artikal nije u katalogu'),'Obrazac mora jasno nuditi dvije mogućnosti izbora artikla');
 assert(server.includes("app.post('/api/material-requests'"),'Zahtjev mora biti trajan u backendu');
 assert(server.includes("app.post('/api/stock/:id/receive'"),'Prijem robe mora imati zaseban endpoint');
 assert(server.includes("if(req.user.role!=='Administrator')return res.status(403)"),'Samo administrator smije evidentirati prijem');
