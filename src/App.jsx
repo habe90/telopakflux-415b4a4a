@@ -609,7 +609,7 @@ function AppShell(){
    'Ponude':<OffersModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} timezone={companyTimezone}/>,
    'Računi':<InvoicesModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} timezone={companyTimezone}/>,
    'Materijal':<StockModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
-   'Održavanje':<MaintenanceModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)}/>,
+   'Održavanje':<MaintenanceModule role={profile?.role} openIntent={recordIntent} onIntentHandled={()=>setRecordIntent(null)} timezone={companyTimezone}/>,
    'AI pomoćnik':<AIAssistant onBack={leaveAssistant} onOpenRecord={openAssistantRecord}/>,
    'Izvještaji':<ReportsModule/>,
    'Postavke':<SettingsModule role={profile?.role}/>,
