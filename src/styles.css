@@ -819,6 +819,11 @@ aside:not(.owner-sidebar) .brand-sidebar-logo img{filter:brightness(0) invert(1)
 /* Demo mode banner (no backend/db connection) */
 .demo-mode-banner{display:flex;align-items:center;gap:9px;background:#fff3dc;color:#8a5c0f;font-size:10.5px;font-weight:600;padding:9px 24px;border-bottom:1px solid #f3ddaa}
 .demo-mode-banner svg{width:15px;flex:none}
+.demo-mode-banner span{flex:1}
+.demo-mode-banner button{flex:none;border:1px solid #e6c074;background:#fff;color:#8a5c0f;border-radius:7px;padding:6px 11px;font-size:10px;font-weight:700}
+.demo-mode-banner button:hover{background:#fff8ea}
+.field-help.error{color:#a13a47;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.field-help.error svg{flex:none}
 
 /* Dashboard functional actions */
 .stat-card.clickable{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
